@@ -1,0 +1,34 @@
+{
+  "part": 2,
+  "label": "Account B control: run(1)",
+  "sender": "0x4219FA0f20328EFd90f74A0c417577C9050870B0",
+  "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "input": "1",
+  "checks": [
+    {
+      "name": "type is 0x53",
+      "ok": true
+    },
+    {
+      "name": "succeeded",
+      "ok": true
+    },
+    {
+      "name": "sender paid nothing",
+      "ok": true
+    },
+    {
+      "name": "sender's budget went down",
+      "ok": true
+    }
+  ],
+  "hash": "0x89a6a21461d4bb733235e09f595094f215beb90037b4b382d51648ef98746dc9",
+  "block": "34587871",
+  "type": "0x53",
+  "status": "success",
+  "gasUsed": "34266",
+  "feeWei": "34266000000000",
+  "senderBalanceDeltaWei": "0",
+  "budgetBeforeWei": "10000000000000000",
+  "budgetAfterWei": "8500000000000000"
+}

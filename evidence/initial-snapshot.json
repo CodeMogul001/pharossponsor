@@ -1,0 +1,39 @@
+{
+  "policy": "0xedadaded519c52e09cfc8b2ddb30a473e678e107",
+  "snapshot": {
+    "block": "34587782",
+    "A": {
+      "address": "0x3ae7596a3BB7dafA168349f21f4dF6c491aFcb30",
+      "balanceWei": "45971031000000000",
+      "nonce": 5,
+      "policyQuota": {
+        "calls": "0",
+        "spent": "0",
+        "remaining": "20000000000000000"
+      },
+      "challengeBudgetWei": "20000000000000000"
+    },
+    "B": {
+      "address": "0x4219FA0f20328EFd90f74A0c417577C9050870B0",
+      "balanceWei": "769000000000000",
+      "nonce": 2,
+      "policyQuota": {
+        "calls": "0",
+        "spent": "0",
+        "remaining": "20000000000000000"
+      },
+      "challengeBudgetWei": "10000000000000000"
+    },
+    "C": {
+      "address": "0x6Cf146fa9c560Da2c7f7ED24853F668C1f3d6Cb9",
+      "balanceWei": "9769000000000000",
+      "nonce": 2,
+      "policyQuota": {
+        "calls": "0",
+        "spent": "0",
+        "remaining": "0"
+      },
+      "challengeBudgetWei": "0"
+    }
+  }
+}

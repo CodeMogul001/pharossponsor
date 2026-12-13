@@ -1,0 +1,576 @@
+{
+  "chainId": 688689,
+  "policy": "0xedadaded519c52e09cfc8b2ddb30a473e678e107",
+  "broadcast": true,
+  "startedAt": "2026-12-13T22:35:03.038Z",
+  "snapshots": {
+    "initial": {
+      "block": "34587782",
+      "A": {
+        "address": "0x3ae7596a3BB7dafA168349f21f4dF6c491aFcb30",
+        "balanceWei": "45971031000000000",
+        "nonce": 5,
+        "policyQuota": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        },
+        "challengeBudgetWei": "20000000000000000"
+      },
+      "B": {
+        "address": "0x4219FA0f20328EFd90f74A0c417577C9050870B0",
+        "balanceWei": "769000000000000",
+        "nonce": 2,
+        "policyQuota": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        },
+        "challengeBudgetWei": "10000000000000000"
+      },
+      "C": {
+        "address": "0x6Cf146fa9c560Da2c7f7ED24853F668C1f3d6Cb9",
+        "balanceWei": "9769000000000000",
+        "nonce": 2,
+        "policyQuota": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "0"
+        },
+        "challengeBudgetWei": "0"
+      }
+    },
+    "final": {
+      "block": "34587880",
+      "A": {
+        "address": "0x3ae7596a3BB7dafA168349f21f4dF6c491aFcb30",
+        "balanceWei": "45752372000000000",
+        "nonce": 11,
+        "policyQuota": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "challengeBudgetWei": "18500000000000000"
+      },
+      "B": {
+        "address": "0x4219FA0f20328EFd90f74A0c417577C9050870B0",
+        "balanceWei": "769000000000000",
+        "nonce": 3,
+        "policyQuota": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        },
+        "challengeBudgetWei": "8500000000000000"
+      },
+      "C": {
+        "address": "0x6Cf146fa9c560Da2c7f7ED24853F668C1f3d6Cb9",
+        "balanceWei": "9662257000000000",
+        "nonce": 5,
+        "policyQuota": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "0"
+        },
+        "challengeBudgetWei": "0"
+      }
+    }
+  },
+  "steps": [
+    {
+      "part": 1,
+      "label": "A makes a permitted call",
+      "caller": "0x3ae7596a3BB7dafA168349f21f4dF6c491aFcb30",
+      "checks": [
+        {
+          "name": "willPay returns true",
+          "ok": true
+        },
+        {
+          "name": "receipt succeeded",
+          "ok": true
+        },
+        {
+          "name": "B's quota unchanged",
+          "ok": true
+        },
+        {
+          "name": "A's quota went down",
+          "ok": true
+        }
+      ],
+      "preview": {
+        "approved": true,
+        "reasonCode": 0
+      },
+      "willPay": true,
+      "hash": "0x3f5d6a837faa68b7d9d167af1c7b71f4d5e38fcadae2f77f63cb76f8169d130c",
+      "block": "34587796",
+      "status": "success",
+      "feeWei": "70847000000000",
+      "before": {
+        "A": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      },
+      "after": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "label": "C claims to be A through payerData and sender",
+      "caller": "0x6Cf146fa9c560Da2c7f7ED24853F668C1f3d6Cb9",
+      "checks": [
+        {
+          "name": "willPay returns false",
+          "ok": true
+        },
+        {
+          "name": "receipt succeeded",
+          "ok": true
+        },
+        {
+          "name": "B's quota unchanged",
+          "ok": true
+        },
+        {
+          "name": "A's quota unchanged",
+          "ok": true
+        }
+      ],
+      "preview": {
+        "approved": true,
+        "reasonCode": 0
+      },
+      "willPay": false,
+      "hash": "0x354a1dd5340c0eb45f5660cec2b3b2ef091452d9d62603688927de1c14eafbb7",
+      "block": "34587806",
+      "status": "success",
+      "feeWei": "29760000000000",
+      "before": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      },
+      "after": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "label": "C asks as itself with no budget",
+      "caller": "0x6Cf146fa9c560Da2c7f7ED24853F668C1f3d6Cb9",
+      "checks": [
+        {
+          "name": "willPay returns false",
+          "ok": true
+        },
+        {
+          "name": "receipt succeeded",
+          "ok": true
+        },
+        {
+          "name": "B's quota unchanged",
+          "ok": true
+        },
+        {
+          "name": "A's quota unchanged",
+          "ok": true
+        }
+      ],
+      "preview": {
+        "approved": false,
+        "reasonCode": 15
+      },
+      "willPay": false,
+      "hash": "0x7a0445a8e4657f84420ff2c32174e69a6679d12a0b5e95e8ee44b74fe252815b",
+      "block": "34587817",
+      "status": "success",
+      "feeWei": "48371000000000",
+      "before": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      },
+      "after": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "label": "A changes the target",
+      "caller": "0x3ae7596a3BB7dafA168349f21f4dF6c491aFcb30",
+      "checks": [
+        {
+          "name": "willPay returns false",
+          "ok": true
+        },
+        {
+          "name": "receipt succeeded",
+          "ok": true
+        },
+        {
+          "name": "B's quota unchanged",
+          "ok": true
+        },
+        {
+          "name": "A's quota unchanged",
+          "ok": true
+        }
+      ],
+      "preview": {
+        "approved": false,
+        "reasonCode": 2
+      },
+      "willPay": false,
+      "hash": "0x5d203ba27b5ee6668aa5b75e165aa8d379556e60f30c763015a3e44dd39c2519",
+      "block": "34587828",
+      "status": "success",
+      "feeWei": "34455000000000",
+      "before": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      },
+      "after": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "label": "A changes the selector",
+      "caller": "0x3ae7596a3BB7dafA168349f21f4dF6c491aFcb30",
+      "checks": [
+        {
+          "name": "willPay returns false",
+          "ok": true
+        },
+        {
+          "name": "receipt succeeded",
+          "ok": true
+        },
+        {
+          "name": "B's quota unchanged",
+          "ok": true
+        },
+        {
+          "name": "A's quota unchanged",
+          "ok": true
+        }
+      ],
+      "preview": {
+        "approved": false,
+        "reasonCode": 3
+      },
+      "willPay": false,
+      "hash": "0x76b34eb43600dcb76df4ee5f17b2540610ce5fa199e5613ab969e483a6078d51",
+      "block": "34587838",
+      "status": "success",
+      "feeWei": "37489000000000",
+      "before": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      },
+      "after": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "label": "A attaches value",
+      "caller": "0x3ae7596a3BB7dafA168349f21f4dF6c491aFcb30",
+      "checks": [
+        {
+          "name": "willPay returns false",
+          "ok": true
+        },
+        {
+          "name": "receipt succeeded",
+          "ok": true
+        },
+        {
+          "name": "B's quota unchanged",
+          "ok": true
+        },
+        {
+          "name": "A's quota unchanged",
+          "ok": true
+        }
+      ],
+      "preview": {
+        "approved": false,
+        "reasonCode": 13
+      },
+      "willPay": false,
+      "hash": "0x07604f991e42b337474be095453440d0674a02d36d490321789745ee58d0bfa3",
+      "block": "34587855",
+      "status": "success",
+      "feeWei": "37658000000000",
+      "before": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      },
+      "after": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "label": "A exceeds the gas cap by 1",
+      "caller": "0x3ae7596a3BB7dafA168349f21f4dF6c491aFcb30",
+      "checks": [
+        {
+          "name": "willPay returns false",
+          "ok": true
+        },
+        {
+          "name": "receipt succeeded",
+          "ok": true
+        },
+        {
+          "name": "B's quota unchanged",
+          "ok": true
+        },
+        {
+          "name": "A's quota unchanged",
+          "ok": true
+        }
+      ],
+      "preview": {
+        "approved": false,
+        "reasonCode": 4
+      },
+      "willPay": false,
+      "hash": "0x215ce1f49e4cf959ba0560af9d9ef65b347ffa93e9522ca3a5aff47874768ea8",
+      "block": "34587865",
+      "status": "success",
+      "feeWei": "38210000000000",
+      "before": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      },
+      "after": {
+        "A": {
+          "calls": "1",
+          "spent": "2000000000000000",
+          "remaining": "18000000000000000"
+        },
+        "B": {
+          "calls": "0",
+          "spent": "0",
+          "remaining": "20000000000000000"
+        }
+      }
+    },
+    {
+      "part": 2,
+      "label": "Account B control: run(1)",
+      "sender": "0x4219FA0f20328EFd90f74A0c417577C9050870B0",
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "input": "1",
+      "checks": [
+        {
+          "name": "type is 0x53",
+          "ok": true
+        },
+        {
+          "name": "succeeded",
+          "ok": true
+        },
+        {
+          "name": "sender paid nothing",
+          "ok": true
+        },
+        {
+          "name": "sender's budget went down",
+          "ok": true
+        }
+      ],
+      "hash": "0x89a6a21461d4bb733235e09f595094f215beb90037b4b382d51648ef98746dc9",
+      "block": "34587871",
+      "type": "0x53",
+      "status": "success",
+      "gasUsed": "34266",
+      "feeWei": "34266000000000",
+      "senderBalanceDeltaWei": "0",
+      "budgetBeforeWei": "10000000000000000",
+      "budgetAfterWei": "8500000000000000"
+    },
+    {
+      "part": 2,
+      "label": "A: run(0) reverts, quota is still spent",
+      "sender": "0x3ae7596a3BB7dafA168349f21f4dF6c491aFcb30",
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "input": "0",
+      "checks": [
+        {
+          "name": "type is 0x53",
+          "ok": true
+        },
+        {
+          "name": "target call reverted",
+          "ok": true
+        },
+        {
+          "name": "sender paid nothing",
+          "ok": true
+        },
+        {
+          "name": "sender's budget still went down",
+          "ok": true
+        }
+      ],
+      "hash": "0xf9da8db641324fe46f7f3f65d791ade17b61d6f14a889fa6cf15e452d9effda5",
+      "block": "34587876",
+      "type": "0x53",
+      "status": "reverted",
+      "gasUsed": "34233",
+      "feeWei": "34233000000000",
+      "senderBalanceDeltaWei": "0",
+      "budgetBeforeWei": "20000000000000000",
+      "budgetAfterWei": "18500000000000000"
+    },
+    {
+      "part": 2,
+      "label": "C: run(1) is refused, C pays",
+      "sender": "0x6Cf146fa9c560Da2c7f7ED24853F668C1f3d6Cb9",
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "input": "1",
+      "checks": [
+        {
+          "name": "type is 0x53",
+          "ok": true
+        },
+        {
+          "name": "refused (status 0)",
+          "ok": true
+        },
+        {
+          "name": "sender paid the fee",
+          "ok": true
+        },
+        {
+          "name": "no budget spent",
+          "ok": true
+        }
+      ],
+      "hash": "0x59eeaf33b2e2c2be3e493b20383cbab71388708da85c2fab9f36ad078aa6b60f",
+      "block": "34587881",
+      "type": "0x53",
+      "status": "reverted",
+      "gasUsed": "28612",
+      "feeWei": "28612000000000",
+      "senderBalanceDeltaWei": "-28612000000000",
+      "budgetBeforeWei": "0",
+      "budgetAfterWei": "0"
+    }
+  ]
+}
