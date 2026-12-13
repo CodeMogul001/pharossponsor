@@ -4,6 +4,10 @@ name: Run Pharos proof
 on:
   workflow_dispatch:
     inputs:
+      topup:
+        description: "Top up A from B and C (sends 0.019 + 0.01 PHRS)"
+        type: boolean
+        default: false
       send:
         description: "Send real transactions (leave off for a practice check)"
         type: boolean
@@ -30,6 +34,14 @@ jobs:
           node-version: 22
       - name: Install
         run: npm install --no-audit --no-fund --no-package-lock --ignore-scripts
+
+      - name: Top up A from B and C
+        if: inputs.topup
+        env:
+          PRIVATE_KEY_A: ${{ secrets.PRIVATE_KEY_A }}
+          PRIVATE_KEY_B: ${{ secrets.PRIVATE_KEY_B }}
+          PRIVATE_KEY_C: ${{ secrets.PRIVATE_KEY_C }}
+        run: node scripts/topup.mjs --broadcast
 
       - name: Check keys, balances and quotas
         env:
