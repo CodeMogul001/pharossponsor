@@ -28,12 +28,21 @@ export const chain = defineChain({
 export const publicClient = createPublicClient({chain, transport: http(RPC_URL, {retryCount: 3})});
 
 export function account(name, {required = true} = {}) {
-  const key = process.env[name];
+  const key = (process.env[name] || '').trim();
   if (!key) {
-    if (required) throw new Error(`Set ${name} in .env (see .env.example).`);
+    if (required) throw new Error(`Set ${name} (in .env, or as a GitHub Actions secret).`);
     return null;
   }
-  return privateKeyToAccount(key.startsWith('0x') ? key : `0x${key}`);
+  const hex = key.replace(/^0x/i, '');
+  if (!/^[0-9a-f]{64}$/i.test(hex)) {
+    // Describe the problem without ever printing the value.
+    const hint = hex.length === 40 ? 'It looks like a wallet address, not a private key.'
+      : key.includes('=') ? 'Remove the name and "=" so only the key is left.'
+      : `It should be 64 characters after 0x; this one has ${hex.length}.`;
+    throw new Error(`${name} is not a valid private key. ${hint}`);
+  }
+  process.env[name] = `0x${hex}`;
+  return privateKeyToAccount(`0x${hex}`);
 }
 
 export const walletFor = (acct) => createWalletClient({account: acct, chain, transport: http(RPC_URL)});
