@@ -71,9 +71,14 @@ export function saveDeployment(data) {
   writeFileSync(DEPLOYMENT, `${JSON.stringify(data, null, 2)}\n`);
 }
 
-export function policyAddress() {
+export function savedPolicy() {
   if (process.env.POLICY_ADDRESS) return process.env.POLICY_ADDRESS;
-  if (existsSync(DEPLOYMENT)) return JSON.parse(readFileSync(DEPLOYMENT, 'utf8')).policy;
+  return existsSync(DEPLOYMENT) ? JSON.parse(readFileSync(DEPLOYMENT, 'utf8')).policy : null;
+}
+
+export function policyAddress() {
+  const saved = savedPolicy();
+  if (saved) return saved;
   throw new Error('No policy address. Run `npm run deploy -- --broadcast` or set POLICY_ADDRESS.');
 }
 

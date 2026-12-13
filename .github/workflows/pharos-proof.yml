@@ -1,0 +1,72 @@
+name: Run Pharos proof
+
+# Manual only: nothing runs until you press "Run workflow" on the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Send real transactions (leave off for a practice check)"
+        type: boolean
+        default: false
+      redeploy:
+        description: "Deploy a new contract even if one is already saved"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pharos-proof
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install --no-audit --no-fund --no-package-lock --ignore-scripts
+
+      - name: Check keys, balances and quotas
+        env:
+          PRIVATE_KEY_OWNER: ${{ secrets.PRIVATE_KEY_OWNER }}
+          PRIVATE_KEY_A: ${{ secrets.PRIVATE_KEY_A }}
+          PRIVATE_KEY_B: ${{ secrets.PRIVATE_KEY_B }}
+          PRIVATE_KEY_C: ${{ secrets.PRIVATE_KEY_C }}
+        run: node scripts/check.mjs
+
+      - name: Deploy the policy
+        env:
+          PRIVATE_KEY_OWNER: ${{ secrets.PRIVATE_KEY_OWNER }}
+          PRIVATE_KEY_A: ${{ secrets.PRIVATE_KEY_A }}
+          PRIVATE_KEY_B: ${{ secrets.PRIVATE_KEY_B }}
+          PRIVATE_KEY_C: ${{ secrets.PRIVATE_KEY_C }}
+        run: node scripts/deploy.mjs ${{ inputs.send && '--broadcast' || '' }} ${{ inputs.redeploy && '--redeploy' || '' }}
+
+      - name: Verify boundaries
+        if: inputs.send
+        env:
+          PRIVATE_KEY_OWNER: ${{ secrets.PRIVATE_KEY_OWNER }}
+          PRIVATE_KEY_A: ${{ secrets.PRIVATE_KEY_A }}
+          PRIVATE_KEY_B: ${{ secrets.PRIVATE_KEY_B }}
+          PRIVATE_KEY_C: ${{ secrets.PRIVATE_KEY_C }}
+        run: node scripts/verify.mjs --broadcast
+
+      - name: Save the proof to the repo
+        if: always() && inputs.send
+        run: |
+          for f in deployments evidence SUBMISSION_PROOF.md; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add Atlantic proof"
+          git pull --rebase
+          git push
+          echo "Commit hash for the form: $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -f SUBMISSION_PROOF.md ]; then cat SUBMISSION_PROOF.md >> "$GITHUB_STEP_SUMMARY"; fi

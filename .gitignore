@@ -8,3 +8,4 @@ coverage/
 !.env.example
 out/
 forge-cache/
+*.env

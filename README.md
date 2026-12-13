@@ -42,6 +42,14 @@ npm run dev           # web console on http://localhost:3000
 
 ## Deploy and verify on Atlantic
 
+### From GitHub, without a terminal
+
+1. In **Settings → Secrets and variables → Actions**, add `PRIVATE_KEY_OWNER`, `PRIVATE_KEY_A`, `PRIVATE_KEY_B` and `PRIVATE_KEY_C`.
+2. Open **Actions → Run Pharos proof → Run workflow** with *send* off. It checks the accounts and sends nothing.
+3. Run it again with *send* on. It deploys, verifies and commits the proof.
+
+### From a terminal
+
 1. `cp .env.example .env` and add testnet keys for the owner and accounts A, B and C. Owner, A and C need a little PHRS for gas. A and B need a budget on the organisers' ChallengeSponsor (from registration).
 2. Deploy. This allowlists `ReferenceApp.run(uint256)` and budgets A and B on your policy.
    ```bash

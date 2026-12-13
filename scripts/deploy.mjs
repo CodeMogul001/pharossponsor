@@ -3,7 +3,7 @@
 // Send transactions:   npm run deploy -- --broadcast
 import {formatEther, parseGwei, parseEther, toFunctionSelector} from 'viem';
 import {
-  ADDRESSES, EXPLORER, account, chain, compilePolicy, confirmed, publicClient, saveDeployment, walletFor,
+  ADDRESSES, EXPLORER, account, chain, compilePolicy, confirmed, publicClient, saveDeployment, savedPolicy, walletFor,
 } from './common.mjs';
 
 const broadcast = process.argv.includes('--broadcast');
@@ -29,18 +29,28 @@ if (!broadcast) {
 }
 
 const wallet = walletFor(owner);
-const deployHash = await wallet.deployContract({
-  abi,
-  bytecode,
-  args: [
-    ADDRESSES.sponsorRegistry, owner.address,
-    limits.maxGasLimit, limits.maxFeePerGas, limits.maxCallsPerPeriod,
-    0n, // default budget: only accounts set below are sponsored
-  ],
-});
-const {contractAddress: policy, blockNumber} = await confirmed(deployHash);
-console.log(`Policy deployed: ${EXPLORER}/address/${policy}`);
-saveDeployment({chainId: chain.id, policy, deployTx: deployHash, block: String(blockNumber), owner: owner.address});
+
+// Reuse the saved deployment so a rerun finishes its setup instead of paying to deploy again.
+let policy = process.argv.includes('--redeploy') ? null : savedPolicy();
+if (policy && !(await publicClient.getCode({address: policy}))) policy = null;
+
+if (policy) {
+  console.log(`Using the saved policy ${EXPLORER}/address/${policy}`);
+} else {
+  const deployHash = await wallet.deployContract({
+    abi,
+    bytecode,
+    args: [
+      ADDRESSES.sponsorRegistry, owner.address,
+      limits.maxGasLimit, limits.maxFeePerGas, limits.maxCallsPerPeriod,
+      0n, // default budget: only accounts set below are sponsored
+    ],
+  });
+  const {contractAddress, blockNumber} = await confirmed(deployHash);
+  policy = contractAddress;
+  console.log(`Policy deployed: ${EXPLORER}/address/${policy}`);
+  saveDeployment({chainId: chain.id, policy, deployTx: deployHash, block: String(blockNumber), owner: owner.address});
+}
 
 const setup = [
   ['allowTargetWithSelectors', [ADDRESSES.referenceApp, [toFunctionSelector('run(uint256)')]]],
