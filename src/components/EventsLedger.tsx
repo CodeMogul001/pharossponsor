@@ -165,7 +165,7 @@ export const EventsLedger: React.FC<EventsLedgerProps> = ({
                   </td>
                   <td className="px-6 py-3 text-right font-mono text-[var(--ui-text-muted)] tabular-nums whitespace-nowrap">
                     <div className="inline-flex items-center gap-2">
-                      <span>{new Date(ev.timestamp * 1000).toLocaleTimeString()}</span>
+                      <span>{new Date(ev.timestamp * 1000).toLocaleString()}</span>
                       {ev.txHash && (
                         <a
                           href={`https://atlantic.pharosscan.xyz/tx/${ev.txHash}`}

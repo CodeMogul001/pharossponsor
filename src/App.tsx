@@ -40,6 +40,8 @@ import {TopBar, type ActiveTab} from './components/TopBar';
 import {AllowlistPanel} from './components/AllowlistPanel';
 import {LimitsPanel, type PolicyLimits} from './components/LimitsPanel';
 import {EventsLedger} from './components/EventsLedger';
+import {ProofPanel} from './components/ProofPanel';
+import deployment from '../deployments/atlantic.json';
 import {TransactionSimulator} from './components/TransactionSimulator';
 import {ContractSourcePanel} from './components/ContractSourcePanel';
 import {PharosThreeBackground} from './components/PharosThreeBackground';
@@ -74,7 +76,7 @@ export default function App() {
   const [connecting, setConnecting] = useState(false);
 
   // Contract address input for On-Chain mode
-  const [contractInput, setContractInput] = useState('');
+  const [contractInput, setContractInput] = useState(deployment.policy);
   const [onChainState, setOnChainState] = useState<OnChainPolicyState | null>(null);
   const [loadingChain, setLoadingChain] = useState(false);
 
@@ -292,6 +294,15 @@ export default function App() {
         }),
       ]);
 
+      const blockTimes = new Map(
+        await Promise.all(
+          [...new Set([...approvedLogs, ...rejectedLogs].map((log) => log.blockNumber))].map(
+            async (blockNumber) =>
+              [blockNumber, Number((await publicClient.getBlock({blockNumber})).timestamp)] as const
+          )
+        )
+      );
+
       const mappedEvents: PolicyEventRecord[] = [
         ...approvedLogs.map((log, idx) => ({
           id: `${log.transactionHash}-${idx}-a`,
@@ -301,7 +312,7 @@ export default function App() {
           selector: (log.args.selector ?? '0x00000000') as Hex,
           gasLimit: (log.args.gasLimit ?? 0n).toString(),
           detail: `Approved · reserved ${formatEther(log.args.reservedWei ?? 0n)} PHRS`,
-          timestamp: Math.floor(Date.now() / 1000),
+          timestamp: blockTimes.get(log.blockNumber) ?? 0,
           txHash: log.transactionHash,
           source: 'on-chain' as const,
         })),
@@ -314,11 +325,11 @@ export default function App() {
           gasLimit: (log.args.gasLimit ?? 0n).toString(),
           reasonCode: Number(log.args.reasonCode ?? 0),
           detail: `Code ${String(log.args.reasonCode ?? 0)} · ${REASON_CODE_LABELS[Number(log.args.reasonCode ?? 0)] ?? 'Rejected'}`,
-          timestamp: Math.floor(Date.now() / 1000),
+          timestamp: blockTimes.get(log.blockNumber) ?? 0,
           txHash: log.transactionHash,
           source: 'on-chain' as const,
         })),
-      ].reverse();
+      ].sort((a, b) => b.timestamp - a.timestamp);
 
       const allowlist: TargetAllowlistEntry[] = allowlistRaw.map((entry) => ({
         target: entry.target,
@@ -1093,6 +1104,8 @@ export default function App() {
 
           {!inspect3D && (
             <>
+              <ProofPanel />
+
               {/* 4-Column 3D Policy Summary Strip */}
               <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="card-3d-lift rounded-xl px-5 py-4">
